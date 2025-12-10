@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<body>
+
+<button onclick="turnOn()">Flash ON</button>
+<button onclick="turnOff()">Flash OFF</button>
+
+<script>
+let stream;
+let track;
+
+async function turnOn() {
+    try {
+        stream = await navigator.mediaDevices.getUserMedia({
+            video: { facingMode: "environment", torch: true }
+        });
+        track = stream.getVideoTracks()[0];
+        await track.applyConstraints({
+            advanced: [{ torch: true }]
+        });
+    } catch (e) {
+        alert("Device does NOT support Flash control.");
+        console.error(e);
+    }
+}
+
+function turnOff() {
+    try {
+        track.applyConstraints({
+            advanced: [{ torch: false }]
+        });
+        track.stop();
+    } catch (e) {
+        console.error(e);
+    }
+}
+</script>
+
+</body>
+</html>
